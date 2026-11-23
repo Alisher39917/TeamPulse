@@ -1,0 +1,39 @@
+{
+    "start_date": "2024-01-01",
+    "end_date": "2026-12-31",
+    "users": [
+        "Alisher39917"
+    ],
+    "project_to_repo_dict": {
+        "7_Segmentation": [
+            "Alisher39917/7_Segmentation"
+        ],
+        "ATM-": [
+            "Alisher39917/ATM-"
+        ],
+        "ATM-CASE-STUDY": [
+            "Alisher39917/ATM-CASE-STUDY"
+        ],
+        "Bank-Management-System-": [
+            "Alisher39917/Bank-Management-System-"
+        ],
+        "Brain-Tumor": [
+            "Alisher39917/Brain-Tumor"
+        ],
+        "FYP-Project": [
+            "Alisher39917/FYP-Project"
+        ],
+        "Home-Inventory": [
+            "Alisher39917/Home-Inventory"
+        ],
+        "Loan-Assistant": [
+            "Alisher39917/Loan-Assistant"
+        ],
+        "Product_app": [
+            "Alisher39917/Product_app"
+        ],
+        "Recipe_App": [
+            "Alisher39917/Recipe_App"
+        ]
+    }
+}

@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fallback = Midnight. The real values are set from src/appearance/themes.ts before first paint. */
+:root {
+  --navy-900: 11 18 32; --navy-800: 15 23 42; --navy-700: 19 28 48; --navy-600: 27 39 64;
+  --accent-400: 96 165 250; --accent-500: 59 130 246; --accent-600: 37 99 235;
+  --slate-100: 241 245 249; --slate-200: 226 232 240; --slate-300: 203 213 225; --slate-400: 148 163 184;
+  --slate-500: 100 116 139; --slate-600: 71 85 105; --slate-700: 51 65 85;
+  --shadow-card: 0 10px 30px -12px rgba(2,6,23,.55);
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: rgb(var(--navy-900));
+  color: rgb(var(--slate-200));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01", "tnum";
+}
+::selection { background: rgb(var(--accent-500) / .35); }
+
+/* Slim, theme-aware scrollbars */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--navy-600)) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--navy-600)); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: rgb(var(--slate-600)); background-clip: content-box; border: 2px solid transparent; }
+
+/* Skeleton pulse is CSS-only: cheaper than Motion for many nodes */
+@keyframes tp-pulse { 0%,100% { opacity: .45 } 50% { opacity: .85 } }
+.tp-skeleton {
+  background: linear-gradient(90deg, rgb(var(--navy-700)), rgb(var(--navy-600)), rgb(var(--navy-700)));
+  background-size: 200% 100%; animation: tp-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .tp-skeleton { animation: none; opacity: .6; } }
+
+.input {
+  @apply w-full rounded-xl border border-navy-600 bg-navy-900/60 px-3 py-2 text-sm text-slate-200 outline-none
+         transition placeholder:text-slate-500 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20;
+}
+.btn-primary {
+  @apply rounded-xl bg-accent-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition
+         hover:bg-accent-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/40 disabled:opacity-50;
+}
+
+/* Whole-UI colour cross-fade while the theme is being switched (class is added/removed by applyTheme) */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+  transition: background-color .4s ease, border-color .4s ease, color .4s ease, fill .4s ease, stroke .4s ease, box-shadow .4s ease !important;
+}
+@media (prefers-reduced-motion: reduce) { .theme-anim, .theme-anim * { transition: none !important; } }
+
+/* ---- Light-theme touch-ups: classes written for a dark UI that need a darker shade on white ---- */
+[data-mode="light"] .bg-white\/5,
+[data-mode="light"] .hover\:bg-white\/5:hover { background-color: rgb(15 23 42 / .05); }
+[data-mode="light"] .text-emerald-300 { color: #047857; }  [data-mode="light"] .text-emerald-400 { color: #059669; }
+[data-mode="light"] .text-red-300     { color: #b91c1c; }  [data-mode="light"] .text-red-400     { color: #dc2626; }
+[data-mode="light"] .text-amber-300   { color: #b45309; }  [data-mode="light"] .text-amber-400   { color: #d97706; }
+[data-mode="light"] .text-blue-400    { color: #2563eb; }  [data-mode="light"] .text-indigo-400  { color: #4f46e5; }
+[data-mode="light"] .text-purple-400  { color: #7c3aed; }  [data-mode="light"] .text-pink-400    { color: #db2777; }
+[data-mode="light"] .text-cyan-400    { color: #0891b2; }
