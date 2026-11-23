@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7f9fc" />
+<title>Team Pulse — Engineering Intelligence Platform</title>
+<meta name="description" content="One clear view of engineering delivery, collaboration, and team health. Connect Jira, GitHub, Slack, and ClickUp with Team Pulse." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d19;--panel:#101827;--panel2:#131f32;--line:rgba(167,190,226,.13);--muted:#91a0b8;--text:#f4f7fc;--blue:#6b8cff;--cyan:#4de0d0;--purple:#a78bfa;--green:#5ce0a1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.bg-glow{position:absolute;pointer-events:none;z-index:-1;filter:blur(90px);opacity:.22;border-radius:50%}.glow1{width:440px;height:440px;background:#365fff;top:0;left:23%}.glow2{width:380px;height:380px;background:#12bfae;top:450px;right:-150px;opacity:.12}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);position:relative;z-index:5}.brand{display:flex;align-items:center;gap:11px;font:700 20px "Space Grotesk",sans-serif;letter-spacing:-.7px}.brand-mark{height:34px;width:34px;border-radius:11px;background:linear-gradient(135deg,#7694ff,#4bd9cf);display:grid;place-items:center;box-shadow:0 8px 24px #456bff44}.brand-mark svg{width:21px}.nav-links{display:flex;gap:30px;color:#aab6ca;font-size:13px}.nav-links a:hover{color:#fff}.nav-actions{display:flex;align-items:center;gap:12px}.btn{border:1px solid var(--line);padding:11px 17px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s;cursor:pointer}.btn:hover{transform:translateY(-2px);border-color:#728eff}.btn-ghost{color:#d7e0f0;background:#111a2a}.btn-primary{background:linear-gradient(110deg,#718bff,#5b6ff0);border:0;color:white;box-shadow:0 10px 30px #5d75ff3b}.btn-primary:hover{box-shadow:0 14px 36px #5d75ff66}
+.hero{padding:91px 0 76px;position:relative;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #6e8aff42;background:#637dff12;color:#aebdff;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}.pulse-dot{width:7px;height:7px;border-radius:50%;background:#5de0a3;box-shadow:0 0 0 4px #5de0a322}.hero h1{font:700 clamp(43px,6.5vw,76px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-3.7px;max-width:900px;margin:24px auto 20px}.gradient{background:linear-gradient(95deg,#8fa7ff 10%,#6ee6dc 60%,#c1a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:660px;margin:0 auto;color:#a7b4c9;font-size:17px;line-height:1.75}.hero-cta{display:flex;justify-content:center;gap:12px;margin-top:29px}.hero-note{color:#73829b;font-size:11px;margin-top:15px}
+.preview-wrap{max-width:1020px;margin:58px auto 0;position:relative}.preview-wrap:before{content:"";position:absolute;inset:10% 8% -8%;background:#5e79ff;filter:blur(90px);opacity:.16;z-index:-1}.app-preview{border:1px solid #34425c;border-radius:17px;background:#0e1726;box-shadow:0 30px 100px #0009;overflow:hidden;text-align:left}.windowbar{height:43px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 15px;gap:7px;background:#111c2c}.win-dot{width:7px;height:7px;border-radius:50%;background:#46536a}.window-label{margin:auto;font-size:10px;color:#7e8da5;margin-left:38%}.mock-content{display:grid;grid-template-columns:155px 1fr;min-height:365px}.mock-sidebar{padding:18px 12px;border-right:1px solid var(--line);background:#0c1421}.mock-logo{font:700 12px "Space Grotesk";margin:0 0 24px 5px}.mock-item{padding:9px 10px;color:#8190a9;font-size:10px;border-radius:7px;margin:4px 0}.mock-item.active{background:#718bff20;color:#a9b9ff;border-left:2px solid #7792ff}.mock-main{padding:22px}.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.mock-top strong{font:600 17px "Space Grotesk"}.mock-top span{font-size:9px;color:#8b9ab0}.mock-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{padding:13px;border:1px solid var(--line);background:#121e2e;border-radius:9px}.kpi small{display:block;color:#8c9bb2;font-size:9px}.kpi b{display:block;font:600 22px "Space Grotesk";margin:8px 0 3px}.up{font-size:9px;color:#5ce0a1}.mock-lower{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;margin-top:11px}.mock-card{border:1px solid var(--line);background:#121e2e;border-radius:9px;padding:13px;min-height:150px}.mock-card h4{font-size:10px;margin:0 0 14px;color:#dbe5f5}.bars{height:95px;display:flex;align-items:end;gap:9px;padding:0 8px;border-bottom:1px solid #334156;background:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#263348 24px)}.bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#7e99ff,#5369c9);opacity:.9}.activity{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #253247;font-size:9px;color:#aab7ca}.activity:last-child{border:0}.activity i{width:6px;height:6px;border-radius:50%;background:#5ce0a1}
+.trust{padding:20px 0 70px;text-align:center}.trust p{color:#7888a2;text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:700}.integrations{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:25px;color:#b7c3d7;font:600 16px "Space Grotesk"}.integration{display:flex;align-items:center;gap:9px;opacity:.82}.integration b{font-size:19px;color:#e8efff}
+.section{padding:82px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 42px}.section-tag{color:#8ea4ff;text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:700}.section h2{font:700 clamp(30px,4vw,45px)/1.15 "Space Grotesk";letter-spacing:-1.8px;margin:13px 0}.section-head p{color:var(--muted);line-height:1.7;font-size:15px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:25px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#111c2c,#0c1421);transition:.25s}.feature:hover{transform:translateY(-5px);border-color:#617cfb66;background:#142139}.feature-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#6f89ff1c;color:#9db0ff;margin-bottom:19px}.feature-icon svg{width:21px;height:21px}.feature h3{font:600 17px "Space Grotesk";margin:0 0 9px}.feature p{font-size:13px;color:#92a1b8;line-height:1.7;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.split-copy h2{font:700 42px/1.13 "Space Grotesk";letter-spacing:-1.8px;margin:14px 0}.split-copy p{color:#9aa9bf;line-height:1.8;font-size:14px}.checklist{display:grid;gap:13px;margin-top:24px}.check{display:flex;gap:11px;color:#cbd6e7;font-size:13px;align-items:flex-start}.check span{color:#61dfad;font-weight:700}.insight-panel{border:1px solid #35445d;border-radius:16px;background:linear-gradient(145deg,#142138,#0d1625);padding:21px;box-shadow:0 25px 70px #0005}.insight-head{display:flex;justify-content:space-between;align-items:center;font:600 13px "Space Grotesk";margin-bottom:18px}.live{font:600 9px "DM Sans";color:#65e2aa;background:#5ce0a111;padding:6px 9px;border-radius:20px}.insight-score{display:flex;align-items:center;gap:18px;padding:15px;border-radius:11px;background:#0b1422;border:1px solid var(--line)}.score-circle{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#6b8cff 0 82%,#25334a 82%);position:relative}.score-circle:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#0b1422}.score-circle b{z-index:1;font:700 16px "Space Grotesk"}.score-copy b{font:600 13px "Space Grotesk"}.score-copy small{display:block;color:#91a0b8;font-size:10px;margin-top:5px}.insight-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 3px;border-bottom:1px solid var(--line);font-size:11px;color:#aab8cc}.insight-row b{color:#f0f4fc}.insight-row:last-child{border:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:23px;border:1px solid var(--line);border-radius:13px;background:#0e1726}.step-no{font:700 12px "Space Grotesk";color:#8fa5ff}.step h3{font:600 17px "Space Grotesk";margin:13px 0 8px}.step p{font-size:13px;color:#93a2b8;line-height:1.7;margin:0}
+.cta{padding:65px 25px;border:1px solid #657eff44;border-radius:20px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#526dff2b,transparent 65%),#101a2b}.cta h2{font:700 clamp(30px,4vw,44px) "Space Grotesk";letter-spacing:-1.8px;margin:0 0 13px}.cta p{color:#a0aec4;margin:0 auto 25px;max-width:560px;line-height:1.7;font-size:14px}
+footer{padding:32px 0;border-top:1px solid var(--line);margin-top:75px}.footer-inner{display:flex;align-items:center;justify-content:space-between;color:#8291a8;font-size:11px}.footer-links{display:flex;gap:20px}
+.mobile-menu{display:none;background:none;border:0;color:#fff;font-size:22px}
+@media(max-width:800px){.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#101a2b;padding:20px;flex-direction:column;gap:18px;border:1px solid var(--line);border-radius:12px}.nav-links.open{display:flex}.mobile-menu{display:block}.nav-actions .btn-ghost{display:none}.hero{padding-top:68px}.hero h1{letter-spacing:-2.2px}.mock-content{grid-template-columns:105px 1fr}.mock-kpis{grid-template-columns:repeat(2,1fr)}.mock-lower{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:35px}.steps{grid-template-columns:1fr}.integrations{gap:25px}.section{padding:65px 0}}
+@media(max-width:520px){.container{width:min(100% - 30px,1160px)}nav{height:68px}.brand{font-size:17px}.nav-actions .btn-primary{padding:9px 11px;font-size:11px}.hero h1{font-size:43px}.hero p{font-size:14px}.hero-cta{flex-direction:column;align-items:stretch;padding:0 20px}.preview-wrap{margin-top:40px}.mock-sidebar{display:none}.mock-content{grid-template-columns:1fr}.mock-main{padding:13px}.mock-kpis{gap:6px}.kpi{padding:9px}.kpi b{font-size:18px}.window-label{margin:auto}.features{grid-template-columns:1fr}.integrations{font-size:13px;gap:17px}.section h2{font-size:33px}.footer-inner{gap:16px;flex-direction:column}.footer-links{gap:14px}}
+</style>
+
+<style>
+/* White enterprise theme */
+:root{
+  --bg:#f7f9fc;--panel:#ffffff;--panel2:#f1f5fb;
+  --line:rgba(25,48,85,.12);--muted:#64748b;--text:#17243b;
+  --blue:#526fe8;--cyan:#0caa9d;--purple:#8664d8;--green:#159b69;
+}
+body{background:var(--bg);color:var(--text)}
+.bg-glow{opacity:.10}
+nav{border-bottom-color:rgba(25,48,85,.10)}
+.nav-links{color:#5f6f86}
+.nav-links a:hover{color:#243b63}
+.btn-ghost{color:#34445e;background:#fff;border-color:#dce4ef}
+.btn-ghost:hover{background:#f3f6fb}
+.hero p{color:#5e6d83}
+.eyebrow{background:#edf1ff;color:#5269c9;border-color:#d9e1ff}
+.hero-note{color:#77869b}
+.gradient{background:linear-gradient(95deg,#536fe8 10%,#079f9a 60%,#8a63d5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.preview-wrap:before{opacity:.10}
+.app-preview{background:#fff;border-color:#dce4ef;box-shadow:0 24px 70px rgba(31,55,91,.13)}
+.windowbar{background:#f1f4f9;border-bottom-color:#e3e9f2}
+.win-dot{background:#c2ccda}
+.window-label{color:#77869b}
+.mock-sidebar{background:#f7f9fc;border-right-color:#e3e9f2}
+.mock-logo{color:#253653}
+.mock-item{color:#718098}
+.mock-item.active{background:#e9eeff;color:#4e67ca;border-left-color:#617be8}
+.mock-top span{color:#7a879a}
+.kpi,.mock-card{background:#fff;border-color:#e2e8f0}
+.kpi small{color:#718096}
+.kpi b{color:#1d2c45}
+.mock-card h4{color:#34445e}
+.bars{border-bottom-color:#dce4ee;background:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#edf1f6 24px)}
+.activity{color:#65748a;border-bottom-color:#edf1f6}
+.trust p{color:#77869b}
+.integrations{color:#61718a}
+.integrations .integration b{color:#334765}
+.section-tag{color:#526fe8}
+.section-head p{color:#65748b}
+.feature{background:#fff;border-color:#e2e8f0;box-shadow:0 8px 25px rgba(30,55,90,.035)}
+.feature:hover{background:#fff;border-color:#b9c7f7;box-shadow:0 14px 32px rgba(39,65,115,.08)}
+.feature-icon{background:#edf1ff;color:#536fe5}
+.feature p{color:#65748b}
+.split-copy p{color:#65748b}
+.check{color:#40516b}
+.check span{color:#159b69}
+.insight-panel{background:linear-gradient(145deg,#fff,#f6f8fc);border-color:#dce4ef;box-shadow:0 20px 55px rgba(31,55,91,.09)}
+.insight-head{color:#263650}
+.live{color:#13875e;background:#e9f8f1}
+.insight-score{background:#f7f9fc;border-color:#e2e8f0}
+.score-circle:after{background:#f7f9fc}
+.score-copy b{color:#263650}
+.score-copy small{color:#718096}
+.insight-row{color:#65748b}
+.insight-row b{color:#263650}
+.step{background:#fff;border-color:#e2e8f0;box-shadow:0 8px 25px rgba(30,55,90,.035)}
+.step-no{color:#536fe5}
+.step p{color:#65748b}
+.cta{background:radial-gradient(ellipse at 50% 0%,rgba(83,111,232,.12),transparent 65%),#fff;border-color:#d8e1fa;box-shadow:0 15px 45px rgba(31,55,91,.06)}
+.cta p{color:#65748b}
+footer{border-top-color:#e2e8f0}
+.footer-inner{color:#718096}
+.mobile-menu{color:#263650}
+@media(max-width:800px){
+  .nav-links{background:#fff;box-shadow:0 14px 30px rgba(31,55,91,.12)}
+}
+</style>
+
+</head>
+<body>
+<div class="bg-glow glow1"></div><div class="bg-glow glow2"></div>
+<nav class="container">
+  <a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>team<span style="color:#8ea5ff">pulse</span></a>
+  <div class="nav-links" id="navLinks"><a href="#platform">Platform</a><a href="#intelligence">AI Intelligence</a><a href="#integrations">Integrations</a><a href="#how">How it works</a></div>
+  <div class="nav-actions"><a class="btn btn-ghost" href="#platform">Explore platform</a><a class="btn btn-primary" href="mailto:hello@teampulse.ai?subject=Team%20Pulse%20Demo">Request a demo <span>↗</span></a><button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button></div>
+</nav>
+<main>
+<section class="hero container">
+  <div class="eyebrow"><span class="pulse-dot"></span> ENGINEERING INTELLIGENCE, IN ONE PLACE</div>
+  <h1>Your team's work.<br><span class="gradient">One clear picture.</span></h1>
+  <p>Bring Jira, GitHub, Slack, and ClickUp together. Understand delivery, collaboration, and team health with unified analytics and AI-powered insights.</p>
+  <div class="hero-cta"><a class="btn btn-primary" href="mailto:hello@teampulse.ai?subject=Team%20Pulse%20Demo">Get a personalized demo <span>→</span></a><a class="btn btn-ghost" href="#platform">Discover the platform</a></div>
+  <div class="hero-note">Built for engineering leaders, team leads, and growing organizations.</div>
+  <div class="preview-wrap">
+    <div class="app-preview">
+      <div class="windowbar"><i class="win-dot"></i><i class="win-dot"></i><i class="win-dot"></i><div class="window-label">app.teampulse.ai / overview</div></div>
+      <div class="mock-content">
+        <aside class="mock-sidebar"><div class="mock-logo">◈ TEAM PULSE</div><div class="mock-item active">▦ &nbsp; Overview</div><div class="mock-item">◫ &nbsp; Unified view</div><div class="mock-item">⌘ &nbsp; Connect</div><div class="mock-item" style="margin-top:16px">PLATFORMS</div><div class="mock-item">◉ &nbsp; Jira</div><div class="mock-item">◉ &nbsp; GitHub</div><div class="mock-item">◉ &nbsp; Slack</div><div class="mock-item">◉ &nbsp; ClickUp</div><div class="mock-item" style="margin-top:16px">INSIGHTS</div><div class="mock-item">◇ &nbsp; Compare</div><div class="mock-item">✧ &nbsp; AI Reports</div></aside>
+        <div class="mock-main">
+          <div class="mock-top"><strong>Workspace overview</strong><span>LAST 30 DAYS　⌄</span></div>
+          <div class="mock-kpis">
+            <div class="kpi"><small>DELIVERY VELOCITY</small><b>+18.6%</b><span class="up">↗ 8.2% vs last period</span></div>
+            <div class="kpi"><small>OPEN ISSUES</small><b>124</b><span class="up">↘ 12 this week</span></div>
+            <div class="kpi"><small>MERGED PULL REQUESTS</small><b>86</b><span class="up">↗ 14.4% vs last period</span></div>
+            <div class="kpi"><small>TEAM HEALTH</small><b>87/100</b><span class="up">↗ Healthy trend</span></div>
+          </div>
+          <div class="mock-lower">
+            <div class="mock-card"><h4>Delivery & collaboration trends</h4><div class="bars"><i class="bar" style="height:35%"></i><i class="bar" style="height:53%"></i><i class="bar" style="height:46%"></i><i class="bar" style="height:70%"></i><i class="bar" style="height:61%"></i><i class="bar" style="height:82%"></i><i class="bar" style="height:74%"></i><i class="bar" style="height:93%"></i><i class="bar" style="height:85%"></i></div></div>
+            <div class="mock-card"><h4>Signals worth a look</h4><div class="activity"><i></i><span>Review queue is growing</span></div><div class="activity"><i style="background:#e8bd68"></i><span>3 Jira issues are overdue</span></div><div class="activity"><i style="background:#9c8cff"></i><span>Team delivery is improving</span></div><div class="activity"><i></i><span>GitHub activity is up</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trust container" id="integrations"><p>Connect the tools your team already uses</p><div class="integrations"><div class="integration"><b>◈</b> Jira</div><div class="integration"><b>⌘</b> GitHub</div><div class="integration"><b>✳</b> Slack</div><div class="integration"><b>▣</b> ClickUp</div></div></section>
+<section class="section container" id="platform">
+  <div class="section-head"><div class="section-tag">One workspace. More clarity.</div><h2>Everything your engineering team does, <span class="gradient">connected.</span></h2><p>Stop switching between disconnected dashboards. Team Pulse turns activity across your tools into a coherent view of how work moves.</p></div>
+  <div class="features">
+    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Unified workspace</h3><p>Bring project delivery, code activity, and team collaboration into one connected view.</p></article>
+    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M7 15l4-5 3 2 6-7"/></svg></div><h3>Cross-platform analytics</h3><p>Explore trends across Jira, GitHub, Slack, and ClickUp without comparing unlike metrics blindly.</p></article>
+    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></div><h3>AI-generated reports</h3><p>Turn real platform metrics into clear summaries, emerging risks, and practical recommendations.</p></article>
+    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M7 15l3-4 3 2 4-7"/></svg></div><h3>ML-driven comparison</h3><p>Use configurable weighted scoring, trend analysis, and anomaly detection to surface meaningful signals.</p></article>
+    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Configurable criteria</h3><p>Adapt metric weights and targets to your organization's workflow and definition of healthy delivery.</p></article>
+    <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Trends over time</h3><p>See how delivery and collaboration evolve over time instead of relying on a single snapshot.</p></article>
+  </div>
+</section>
+<section class="section container" id="intelligence">
+  <div class="split">
+    <div class="split-copy"><div class="section-tag">Intelligence, not just dashboards</div><h2>See the signal behind the <span class="gradient">activity.</span></h2><p>Team Pulse combines normalized metrics, statistical analysis, and grounded LLM reporting to help leaders understand what's changing—and where attention may be needed.</p><div class="checklist"><div class="check"><span>✓</span> Executive summaries grounded in actual platform data</div><div class="check"><span>✓</span> Cross-platform trends and correlations</div><div class="check"><span>✓</span> Anomaly and delivery-risk callouts</div><div class="check"><span>✓</span> Actionable recommendations ranked by impact</div></div></div>
+    <div class="insight-panel"><div class="insight-head">AI team health snapshot <span class="live">● SAMPLE INSIGHT</span></div><div class="insight-score"><div class="score-circle"><b>87</b></div><div class="score-copy"><b>Healthy delivery signals</b><small>Illustrative score · configurable criteria</small></div></div><div class="insight-row"><span>Delivery velocity</span><b style="color:#61dfa5">Improving ↗</b></div><div class="insight-row"><span>Pull request review time</span><b style="color:#e8bd68">Needs attention</b></div><div class="insight-row"><span>Unassigned work</span><b>3 issues</b></div><div class="insight-row"><span>Collaboration trend</span><b style="color:#61dfa5">Stable ↗</b></div><div style="margin-top:16px;padding:13px;background:#6f89ff12;border:1px solid #718cff2b;border-radius:9px;color:#b9c7e2;font-size:10px;line-height:1.7">✧ <b style="color:#dce5ff">AI recommendation</b><br>Review the growing pull request queue to identify potential delivery bottlenecks.</div></div>
+  </div>
+</section>
+<section class="section container" id="how">
+  <div class="section-head"><div class="section-tag">Simple to get started</div><h2>From scattered tools to <span class="gradient">shared understanding.</span></h2><p>Connect your workspace, choose what matters, and give your team a clearer view of the work.</p></div>
+  <div class="steps"><article class="step"><div class="step-no">STEP 01 / CONNECT</div><h3>Bring your tools together</h3><p>Authorize Jira, GitHub, Slack, and ClickUp integrations through secure connection flows.</p></article><article class="step"><div class="step-no">STEP 02 / CONFIGURE</div><h3>Define what matters</h3><p>Set organizational criteria, metric weights, targets, and the reporting period that fits your team.</p></article><article class="step"><div class="step-no">STEP 03 / UNDERSTAND</div><h3>Turn data into action</h3><p>Explore unified analytics, compare trends, and generate AI reports grounded in your workspace data.</p></article></div>
+</section>
+<section class="container"><div class="cta"><div class="section-tag">A clearer view starts here</div><h2>Make your team's work <span class="gradient">visible.</span></h2><p>Bring your engineering signals together and give every decision a stronger foundation.</p><a class="btn btn-primary" href="mailto:hello@teampulse.ai?subject=Team%20Pulse%20Demo">Request a Team Pulse demo <span>→</span></a></div></section>
+</main>
+<footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>team<span style="color:#8ea5ff">pulse</span></a><span>© 2026 Team Pulse. Engineering intelligence, in one place.</span><div class="footer-links"><a href="#platform">Platform</a><a href="#intelligence">AI Reports</a><a href="mailto:hello@teampulse.ai">Contact</a></div></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+</script>
+</body>
+</html>

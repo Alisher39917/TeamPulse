@@ -1,0 +1,7 @@
+requests
+pandas
+matplotlib
+numpy
+flask
+requests
+sqlalchemy>=2.0
