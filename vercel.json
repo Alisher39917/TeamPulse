@@ -1,11 +1,13 @@
 {
-  "Services":{
-    "frontend":{
-      "root":"frontend/"
+  "experimentalServices": {
+    "frontend": {
+      "root": "frontend/",
+      "routePrefix": "/"
     },
-    "backend":{
-    "root": "./",
-      "entrypoint": "app:app"
+    "backend": {
+      "root": "./",
+      "entrypoint": "app:app",
+      "routePrefix": "/api"
     }
   },
   "rewrites": [
