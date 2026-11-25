@@ -2,9 +2,9 @@ requests
 pandas
 matplotlib
 numpy
-flask
-sqlalchemy>=2.0
-flask-cors
+Flask
+SQLAlchemy>=2.0
+Flask-Cors
 scikit-learn
 joblib
 gunicorn
