@@ -3,5 +3,9 @@ pandas
 matplotlib
 numpy
 flask
-requests
 sqlalchemy>=2.0
+flask-cors
+scikit-learn
+joblib
+gunicorn
+python-dotenv
