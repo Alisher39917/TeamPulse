@@ -1,0 +1,13 @@
+requests
+pandas
+matplotlib
+numpy
+Flask
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9
+cryptography
+Flask-Cors
+scikit-learn
+joblib
+gunicorn
+python-dotenv
