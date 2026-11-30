@@ -736,7 +736,8 @@ def api_save_targets():
 def _json_errors(e):
     """Never send an HTML error page to the dashboard: /api/* always answers in JSON."""
     from werkzeug.exceptions import HTTPException
-    if not request.path.startswith("/api/"):
+        if not (request.path.startswith("/api/") or
+            (request.path.startswith("/oauth/") and request.method == "POST")):
         if isinstance(e, HTTPException):
             return e
         raise e
